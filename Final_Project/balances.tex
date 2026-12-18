@@ -1,0 +1,446 @@
+\documentclass[12pt]{article}
+
+% ------------------------------------------------
+% Packages
+% ------------------------------------------------
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{booktabs}
+\usepackage{siunitx}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{caption}
+
+\sisetup{
+	per-mode = symbol,
+	group-separator = {,},
+	group-minimum-digits = 4
+}
+
+\begin{document}
+	
+	\section{Energy Balance of the Wastewater Treatment Plant}
+	
+	The energy balance was developed to compare a conventional activated
+	sludge configuration with heterotrophic biological nitrogen removal
+	(CAS-hetBNR) and a configuration based on high-rate activated sludge
+	coupled with autotrophic biological nitrogen removal
+	(HRAS-autBNR).
+	
+	The energy balance includes the energy consumption associated with
+	physical processes, chemical oxygen demand (COD) oxidation, and
+	nitrogen removal, together with the electrical energy recovered from
+	methane produced during anaerobic digestion of primary and secondary
+	sludge.
+	
+	The net energy balance is calculated as the difference between the
+	electrical energy recovered from methane and the total energy
+	consumption of the wastewater treatment plant.
+	
+	\subsection{Full-scale scenario assumptions}
+	
+	The energy balance was normalized to a hypothetical full-scale
+	wastewater treatment plant with the following characteristics:
+	
+	\begin{itemize}
+		\item Wastewater flow rate:
+		$Q_{\mathrm{INF}} = \SI{20000}{\meter\cubed\per\day}$.
+		
+		\item Population equivalent:
+		$\mathrm{PE} = 100000$.
+		
+		\item Physical process energy consumption:
+		\SI{20}{\watt\hour\per\person\per\day}.
+		
+		\item Electrical energy conversion efficiency from methane:
+		$\eta_{\mathrm{el}} = 0.35$.
+		
+		\item Methane density:
+		$\rho_{\mathrm{CH_4}} = \SI{0.657}{\kilogram\per\meter\cubed}$.
+		
+		\item Methane energy content:
+		$H_{\mathrm{CH_4}} =
+		\SI{15.425}{\kilo\watt\hour\per\kilogram}$.
+		
+		\item Specific aeration energy requirement:
+		\SI{1.0}{\kilo\watt\hour\per\kilogram\oxygen}.
+	\end{itemize}
+	
+	The same influent flow rate and COD/N characteristics were assumed
+	for both configurations. The physical energy requirements were
+	considered identical for the two treatment configurations.
+	
+	\subsection{Energy consumption}
+	
+	The total energy consumption is calculated as the sum of the energy
+	required for physical processes, COD oxidation, and nitrogen removal:
+	
+	\begin{equation}
+		E_{\mathrm{CONS}} =
+		E_{\mathrm{PHY}} +
+		E_{\mathrm{COD}} +
+		E_{\mathrm{N}}
+		\label{eq:energy_consumption}
+	\end{equation}
+	
+	\subsubsection{Physical energy consumption}
+	
+	The energy consumption associated with physical processes is
+	calculated using the population equivalent and the assumed specific
+	energy consumption:
+	
+	\begin{equation}
+		E_{\mathrm{PHY}} =
+		Q_{\mathrm{INF}} \times
+		\mathrm{PE}_{\mathrm{eff}} \times 20
+		\label{eq:physical_energy}
+	\end{equation}
+	
+	For a population equivalent of 100,000 inhabitants:
+	
+	\begin{equation}
+		\begin{aligned}
+			E_{\mathrm{PHY}}
+			&= 100000 \times 20
+			\\
+			&= \SI{2000000}{\watt\hour\per\day}
+			\\
+			&= \SI{2000}{\kilo\watt\hour\per\day}
+		\end{aligned}
+	\end{equation}
+	
+	\subsubsection{Energy consumption associated with COD oxidation}
+	
+	The oxygen consumption associated with COD oxidation is estimated
+	from the COD removed and the COD associated with sludge production:
+	
+	\begin{equation}
+		OC_{\mathrm{COD}} =
+		Q_{\mathrm{INF}}
+		\left(
+		tCOD_{\mathrm{INF}} -
+		tCOD_{\mathrm{EFF}}
+		\right)
+		-
+		1.42 VSS_{\mathrm{S}}
+		\label{eq:oxygen_cod}
+	\end{equation}
+	
+	where $VSS_{\mathrm{S}}$ represents the volatile suspended solids
+	produced in the system, and the coefficient 1.42 represents the
+	COD-to-VSS conversion factor.
+	
+	For the conventional CAS-hetBNR configuration, oxygen consumption
+	associated with heterotrophic denitrification is subtracted from
+	the oxygen requirement:
+	
+	\begin{equation}
+		SOC_{\mathrm{COD}} =
+		Q_{\mathrm{INF}}
+		\left(
+		[TKN]_{\mathrm{INF}} -
+		[NO_3]_{\mathrm{EFF}}
+		\right)
+		\times 2.86
+		\label{eq:oxygen_denitrification}
+	\end{equation}
+	
+	The oxygen requirement associated with COD oxidation is therefore:
+	
+	\begin{equation}
+		OC_{\mathrm{COD,net}} =
+		OC_{\mathrm{COD}} -
+		SOC_{\mathrm{COD}}
+		\label{eq:oxygen_cod_net}
+	\end{equation}
+	
+	The energy consumption associated with COD oxidation is calculated
+	using the specific oxygen energy requirement:
+	
+	\begin{equation}
+		E_{\mathrm{COD}} =
+		OC_{\mathrm{COD,net}}
+		\times
+		1.0
+		\label{eq:energy_cod}
+	\end{equation}
+	
+	where the specific energy requirement for oxygen transfer is
+	\SI{1.0}{\kilo\watt\hour\per\kilogram\oxygen}.
+	
+	\subsubsection{Energy consumption associated with nitrogen removal}
+	
+	For the CAS-hetBNR configuration, nitrogen removal includes
+	nitrification to nitrate. The oxygen requirement is estimated as:
+	
+	\begin{equation}
+		OC_{\mathrm{NO_3}} =
+		Q_{\mathrm{INF}} [NO_3] \times 4.3
+		\label{eq:oxygen_nitrate}
+	\end{equation}
+	
+	The associated energy consumption is:
+	
+	\begin{equation}
+		E_{\mathrm{NO_3}} =
+		OC_{\mathrm{NO_3}} \times 1.0
+		\label{eq:energy_nitrate}
+	\end{equation}
+	
+	For the HRAS-autBNR configuration, partial oxidation of ammonium
+	to nitrite is considered. The oxygen requirement is calculated as:
+	
+	\begin{equation}
+		OC_{\mathrm{NO_2}} =
+		Q_{\mathrm{INF}}
+		\left(
+		\frac{[TKN]_{\mathrm{INF}}}{2}
+		\right)
+		\times 1.6
+		\label{eq:oxygen_nitrite}
+	\end{equation}
+	
+	The corresponding energy consumption is:
+	
+	\begin{equation}
+		E_{\mathrm{NO_2}} =
+		OC_{\mathrm{NO_2}} \times 1.0
+		\label{eq:energy_nitrite}
+	\end{equation}
+	
+	The nitrogen-related energy consumption is therefore represented
+	by $E_{\mathrm{NO_3}}$ for CAS-hetBNR and
+	$E_{\mathrm{NO_2}}$ for HRAS-autBNR.
+	
+	\subsection{Energy recovery from methane production}
+	
+	Methane production is estimated from the anaerobic digestion of
+	primary sludge and secondary sludge.
+	
+	\subsubsection{Methane production from primary sludge}
+	
+	Methane production from primary sludge is calculated using the
+	volatile solids content of primary sludge and its biomethane
+	potential:
+	
+	\begin{equation}
+		CH_{4,\mathrm{PS}} =
+		VS_{\mathrm{PS}}
+		\times BMP_{\mathrm{PS}}
+		\label{eq:methane_primary}
+	\end{equation}
+	
+	The primary sludge biomethane potential is assumed to be:
+	
+	\begin{equation}
+		BMP_{\mathrm{PS}} =
+		\SI{0.37}{\meter\cubed\ CH_4\per\kilogram\ VS}
+	\end{equation}
+	
+	\subsubsection{Methane production from secondary sludge}
+	
+	Methane production from secondary sludge is calculated using the
+	volatile suspended solids produced and the biomethane potential
+	determined experimentally:
+	
+	\begin{equation}
+		CH_{4,\mathrm{SS}} =
+		VSS_{\mathrm{S}}
+		\times BMP_{\mathrm{SS}}
+		\label{eq:methane_secondary}
+	\end{equation}
+	
+	where $BMP_{\mathrm{SS}}$ is the biomethane potential of the
+	secondary sludge obtained from biomethane potential tests.
+	
+	\subsubsection{Total methane production}
+	
+	The total methane production is the sum of methane generated from
+	primary and secondary sludge:
+	
+	\begin{equation}
+		CH_{4,\mathrm{T}} =
+		CH_{4,\mathrm{PS}} +
+		CH_{4,\mathrm{SS}}
+		\label{eq:methane_total}
+	\end{equation}
+	
+	\subsubsection{Electrical energy recovered from methane}
+	
+	The electrical energy recovered from methane is calculated as:
+	
+	\begin{equation}
+		E_{\mathrm{CH_4}} =
+		CH_{4,\mathrm{T}}
+		\times
+		\rho_{\mathrm{CH_4}}
+		\times
+		H_{\mathrm{CH_4}}
+		\times
+		\eta_{\mathrm{el}}
+		\label{eq:methane_energy}
+	\end{equation}
+	
+	where:
+	
+	\begin{align}
+		\rho_{\mathrm{CH_4}} &=
+		\SI{0.657}{\kilogram\per\meter\cubed}
+		\\
+		H_{\mathrm{CH_4}} &=
+		\SI{15.425}{\kilo\watt\hour\per\kilogram}
+		\\
+		\eta_{\mathrm{el}} &= 0.35
+	\end{align}
+	
+	Thus, the energy recovery from methane depends on the total methane
+	production, methane density, methane energy content, and the
+	electrical conversion efficiency.
+	
+	\subsection{Net energy balance}
+	
+	The net energy balance is calculated as the difference between the
+	energy recovered from methane and the total energy consumption:
+	
+	\begin{equation}
+		E_{\mathrm{NET}} =
+		E_{\mathrm{CH_4}} -
+		E_{\mathrm{CONS}}
+		\label{eq:net_energy}
+	\end{equation}
+	
+	Substituting Equation~\ref{eq:energy_consumption}:
+	
+	\begin{equation}
+		\boxed{
+			E_{\mathrm{NET}} =
+			E_{\mathrm{CH_4}} -
+			\left(
+			E_{\mathrm{PHY}} +
+			E_{\mathrm{COD}} +
+			E_{\mathrm{N}}
+			\right)
+		}
+		\label{eq:net_energy_expanded}
+	\end{equation}
+	
+	The net energy balance per unit volume of treated wastewater is:
+	
+	\begin{equation}
+		e_{\mathrm{NET}} =
+		\frac{E_{\mathrm{NET}}}
+		{Q_{\mathrm{INF}}}
+		\label{eq:net_energy_specific}
+	\end{equation}
+	
+	where $e_{\mathrm{NET}}$ is expressed in
+	$\si{\kilo\watt\hour\per\meter\cubed}$.
+	
+	\subsection{Energy balance results}
+	
+	The energy balance results for the conventional CAS-hetBNR
+	configuration and the HRAS-autBNR configurations operated at
+	different sludge retention times are presented in
+	Table~\ref{tab:energy_balance_results}.
+	
+	\begin{table}[htbp]
+		\centering
+		\caption{Energy balance comparison of CAS-hetBNR and HRAS-autBNR
+			configurations, normalized to a full-scale flow rate of
+			\SI{20000}{\meter\cubed\per\day}.}
+		\label{tab:energy_balance_results}
+		\resizebox{\textwidth}{!}{
+			\begin{tabular}{lrrrr}
+				\toprule
+				\textbf{Energy balance component}
+				&
+				\textbf{CAS-hetBNR}
+				&
+				\textbf{HRAS-autBNR}
+				&
+				\textbf{HRAS-autBNR}
+				&
+				\textbf{HRAS-autBNR}
+				\\
+				&
+				&
+				\textbf{SRT = 2.1 d}
+				&
+				\textbf{SRT = 1.0 d}
+				&
+				\textbf{SRT = 0.6 d}
+				\\
+				\midrule
+				
+				Physical energy consumption
+				& 2000 & 2000 & 2000 & 2000
+				\\
+				
+				COD oxidation
+				& 470 & 1834 & 1543 & 999
+				\\
+				
+				Nitrogen removal
+				& 5160 & 960 & 960 & 960
+				\\
+				
+				\textbf{Total energy consumption}
+				& \textbf{7630}
+				& \textbf{4794}
+				& \textbf{4503}
+				& \textbf{3959}
+				\\
+				
+				Methane energy recovered
+				& 4801 & 6185 & 6229 & 6521
+				\\
+				
+				\textbf{Net energy balance}
+				& \textbf{-2829}
+				& \textbf{1391}
+				& \textbf{1726}
+				& \textbf{2562}
+				\\
+				
+				\textbf{Net energy per treated wastewater}
+				& \textbf{-0.141}
+				& \textbf{0.070}
+				& \textbf{0.086}
+				& \textbf{0.128}
+				\\
+				\bottomrule
+			\end{tabular}
+		}
+		\begin{flushleft}
+			\footnotesize
+			Energy values are expressed in \si{\kilo\watt\hour\per\day},
+			except for net energy per treated wastewater, which is expressed
+			in \si{\kilo\watt\hour\per\meter\cubed}.
+		\end{flushleft}
+	\end{table}
+	
+	\subsection{Comparison of energy performance}
+	
+	The conventional CAS-hetBNR configuration exhibited a negative
+	net energy balance of approximately
+	\SI{-0.141}{\kilo\watt\hour\per\meter\cubed}, indicating that
+	the energy consumption exceeded the energy recovered from methane.
+	
+	In contrast, the HRAS-autBNR configurations exhibited positive
+	net energy balances ranging from approximately
+	\SI{0.070}{\kilo\watt\hour\per\meter\cubed} to
+	\SI{0.128}{\kilo\watt\hour\per\meter\cubed}, depending on the
+	sludge retention time.
+	
+	The highest estimated net energy production was obtained at an
+	SRT of \SI{0.6}{\day}, corresponding to
+	\SI{2562}{\kilo\watt\hour\per\day}, or approximately
+	\SI{0.128}{\kilo\watt\hour\per\meter\cubed} of treated wastewater.
+	
+	These results indicate that coupling HRAS with autotrophic
+	biological nitrogen removal may reduce energy consumption associated
+	with aeration while increasing methane recovery through improved
+	organic matter capture and anaerobic digestion of sludge.
+	
+\end{document}

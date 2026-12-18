@@ -1,0 +1,413 @@
+\documentclass[12pt]{article}
+
+% Compile in TeXstudio with pdfLaTeX
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{natbib}
+
+\begin{document}
+
+\section{COD mass balance and energy assessment}
+\label{sec:mass_energy_balance}
+
+A chemical oxygen demand (COD) mass balance was used to characterize the
+fate of influent organic matter in the high-rate activated sludge (HRAS)
+system. The energy assessment compared a conventional activated sludge
+configuration with heterotrophic biological nitrogen removal
+(CAS-hetBNR) against an HRAS configuration coupled with autotrophic
+biological nitrogen removal (HRAS-autBNR). The methodology follows the
+framework reported by \citet{Carrera2022}, using pilot-scale HRAS
+results to inform a modeled full-scale energy balance.
+
+\subsection{COD mass balance}
+
+The COD mass balance accounts for organic matter entering the system,
+leaving in the effluent, incorporated into new biomass, oxidized, and
+adsorbed or captured on the sludge. The influent and effluent COD mass
+flow rates are calculated as
+
+\begin{align}
+  \dot{m}_{\mathrm{COD,INF}}
+  &= Q_{\mathrm{INF}}\,tCOD_{\mathrm{INF}},
+  \label{eq:cod_in}\\
+  \dot{m}_{\mathrm{COD,EFF}}
+  &= Q_{\mathrm{EFF}}\,tCOD_{\mathrm{EFF}},
+  \label{eq:cod_eff}
+\end{align}
+
+where $Q$ denotes the volumetric flow rate (m$^3$\,d$^{-1}$) and
+$tCOD$ is the total COD concentration (kg O$_2$\,m$^{-3}$).
+The COD mass flow associated with newly formed biomass was estimated
+from ammonium consumption, assuming the empirical biomass formula
+$\mathrm{C_5H_7NO_2}$ and the conversion factors reported by
+\citet{Carrera2022}:
+
+\begin{equation}
+  \dot{m}_{\mathrm{COD,X}}
+  = Q_{\mathrm{INF}}\,
+    [N\!-\!NH_4^+]_{\mathrm{consumed}}\,
+    \frac{1}{0.12}\,
+    1.42 .
+  \label{eq:cod_biomass}
+\end{equation}
+
+The ammonium oxidized to nitrate was not included in the ammonium
+consumption term used to estimate biomass formation. The observed
+sludge yield coefficient ($Y_{\mathrm{obs}}$) was calculated from the
+VSS mass flow leaving through the sludge purge and the secondary
+effluent, divided by the COD removed:
+
+\begin{equation}
+  Y_{\mathrm{obs}} =
+  \frac{
+    Q_{\mathrm{PURGE}}[VSS]_{\mathrm{PURGE}}
+    + Q_{\mathrm{EFF}}[VSS]_{\mathrm{EFF}}
+  }{
+    Q_{\mathrm{INF}}(tCOD_{\mathrm{INF}}-tCOD_{\mathrm{EFF}})
+  } .
+  \label{eq:yobs}
+\end{equation}
+
+The COD mass flow assigned to oxidation was estimated using the
+observed sludge yield coefficient:
+
+\begin{equation}
+  \dot{m}_{\mathrm{COD,OX}}
+  = Q_{\mathrm{INF}}
+    (tCOD_{\mathrm{INF}}-tCOD_{\mathrm{EFF}})
+    (1-Y_{\mathrm{obs}}).
+  \label{eq:cod_oxidized}
+\end{equation}
+
+Adsorbed or captured COD was calculated by difference after accounting
+for COD oxidation and biomass formation:
+
+\begin{equation}
+  \dot{m}_{\mathrm{COD,ADS}}
+  = Q_{\mathrm{INF}}(tCOD_{\mathrm{INF}}-tCOD_{\mathrm{EFF}})
+    -\dot{m}_{\mathrm{COD,OX}}
+    -\dot{m}_{\mathrm{COD,X}} .
+  \label{eq:cod_adsorbed}
+\end{equation}
+
+The overall COD balance is therefore expressed as
+
+\begin{equation}
+  \boxed{
+  \dot{m}_{\mathrm{COD,INF}} =
+  \dot{m}_{\mathrm{COD,X}}+
+  \dot{m}_{\mathrm{COD,OX}}+
+  \dot{m}_{\mathrm{COD,ADS}}+
+  \dot{m}_{\mathrm{COD,EFF}}
+  }
+  \label{eq:cod_balance}
+\end{equation}
+
+The calculations were performed using the average values of each
+operational period. Since the adsorbed COD fraction was obtained by
+difference, its value is dependent on the estimates of the other COD
+fractions.
+
+\subsection{Energy balance framework}
+
+The energy balance was developed for a full-scale reference plant with
+a flow of \ensuremath{20{,}000~\mathrm{m^3\,d^{-1}}} and a population equivalent
+of 100,000. The total energy demand was taken as the sum of physical
+process energy, energy associated with COD oxidation, and energy
+associated with nitrogen oxidation:
+
+\begin{equation}
+  E_{\mathrm{CONS}} =
+  E_{\mathrm{PHY}} + E_{\mathrm{COD}} + E_{\mathrm{N}} .
+  \label{eq:total_consumption}
+\end{equation}
+
+\subsubsection{Physical process energy}
+
+Physical energy demand, including pumping and mixing, was assumed
+identical for the compared configurations. The specific demand was
+taken as $20~\mathrm{Wh\,person^{-1}\,d^{-1}}$:
+
+\begin{equation}
+  E_{\mathrm{PHY}} =
+  \frac{\mathrm{PE}_{\mathrm{eff}}\,
+  e_{\mathrm{PHY}}}{1000},
+  \label{eq:physical}
+\end{equation}
+
+where $\mathrm{PE}_{\mathrm{eff}}$ is the population equivalent and
+$e_{\mathrm{PHY}}$ is the specific physical energy demand in
+Wh\,person$^{-1}$\,d$^{-1}$. For a population equivalent of 100,000,
+
+\begin{equation}
+  E_{\mathrm{PHY}} =
+  \frac{100000 \times 20}{1000}
+  = \ensuremath{2{,}000~\mathrm{kWh\,d^{-1}}}.
+  \label{eq:physical_example}
+\end{equation}
+
+\subsubsection{Oxygen demand and energy for COD oxidation}
+
+The oxygen requirement associated with COD oxidation was estimated as
+the COD removed minus the COD equivalent associated with the produced
+volatile solids:
+
+\begin{equation}
+  OC_{\mathrm{COD}} =
+  Q_{\mathrm{INF}}(tCOD_{\mathrm{INF}}-tCOD_{\mathrm{EFF}})
+  -1.42\,VSS_{\mathrm{S}} .
+  \label{eq:oxygen_cod}
+\end{equation}
+
+For the CAS-hetBNR configuration, oxygen saved through heterotrophic
+denitrification was subtracted from the COD oxidation oxygen demand:
+
+\begin{equation}
+  SOC_{\mathrm{COD}} =
+  Q_{\mathrm{INF}}
+  \left([TKN]_{\mathrm{INF}}-[NO_3^-]_{\mathrm{EFF}}\right)
+  \,2.86 .
+  \label{eq:oxygen_saved_denit}
+\end{equation}
+
+The energy demand associated with COD oxidation was then calculated
+using a specific oxygen-transfer energy requirement of
+$1.0~\mathrm{kWh\,kg^{-1}\,O_2}$:
+
+\begin{align}
+  E_{\mathrm{COD,CAS}}
+  &= (OC_{\mathrm{COD}}-SOC_{\mathrm{COD}})\,e_{\mathrm{O_2}},
+  \label{eq:energy_cod_cas}\\
+  E_{\mathrm{COD,HRAS}}
+  &= OC_{\mathrm{COD}}\,e_{\mathrm{O_2}},
+  \label{eq:energy_cod_hras}
+\end{align}
+
+where $e_{\mathrm{O_2}}=1.0~\mathrm{kWh\,kg^{-1}\,O_2}$.
+The denitrification oxygen credit in Equation~\ref{eq:oxygen_saved_denit}
+is applied to the conventional heterotrophic BNR configuration.
+
+\subsubsection{Nitrogen oxidation energy}
+
+For the CAS-hetBNR configuration, the oxygen requirement for complete
+ammonia oxidation to nitrate was estimated using a stoichiometric
+coefficient of 4.3 kg O$_2$ per kg N:
+
+\begin{equation}
+  OC_{\mathrm{NO_3}} =
+  Q_{\mathrm{INF}}[TKN]_{\mathrm{INF}}\,4.3 .
+  \label{eq:oxygen_nitrate}
+\end{equation}
+
+The corresponding energy demand is
+
+\begin{equation}
+  E_{\mathrm{NO_3}} =
+  OC_{\mathrm{NO_3}}\,e_{\mathrm{O_2}}.
+  \label{eq:energy_nitrate}
+\end{equation}
+
+For the HRAS-autBNR configuration, partial oxidation of approximately
+half of the influent TKN to nitrite was assumed to provide a suitable
+feed for the subsequent autotrophic nitrogen-removal process. The
+oxygen requirement was calculated as
+
+\begin{equation}
+  OC_{\mathrm{NO_2}} =
+  Q_{\mathrm{INF}}\left(\frac{[TKN]_{\mathrm{INF}}}{2}\right)1.6 ,
+  \label{eq:oxygen_nitrite}
+\end{equation}
+
+and the associated energy demand was
+
+\begin{equation}
+  E_{\mathrm{NO_2}} =
+  OC_{\mathrm{NO_2}}\,e_{\mathrm{O_2}}.
+  \label{eq:energy_nitrite}
+\end{equation}
+
+Thus, $E_{\mathrm{N}}$ in Equation~\ref{eq:total_consumption} is
+represented by $E_{\mathrm{NO_3}}$ for CAS-hetBNR and
+$E_{\mathrm{NO_2}}$ for HRAS-autBNR.
+
+\subsection{Methane production and electrical energy recovery}
+
+Methane production from primary sludge was estimated from the volatile
+solids flow and the assumed primary-sludge biomethane potential:
+
+\begin{equation}
+  CH_{4,\mathrm{PS}} =
+  VS_{\mathrm{PS}}\,BMP_{\mathrm{PS}},
+  \label{eq:methane_primary}
+\end{equation}
+
+where $BMP_{\mathrm{PS}}$ was assumed to be
+$0.37~\mathrm{m^3\,CH_4\,kg^{-1}\,VS}$.
+
+Methane production from secondary sludge was calculated using its
+volatile-solids flow and the sludge biomethane potential determined
+experimentally:
+
+\begin{equation}
+  CH_{4,\mathrm{SS}} =
+  VSS_{\mathrm{S}}\,BMP_{\mathrm{SS}}.
+  \label{eq:methane_secondary}
+\end{equation}
+
+Total methane production was calculated as
+
+\begin{equation}
+  CH_{4,\mathrm{T}} =
+  CH_{4,\mathrm{PS}}+CH_{4,\mathrm{SS}}.
+  \label{eq:methane_total}
+\end{equation}
+
+Electrical energy recovered from methane was estimated using methane
+density, methane energy content, and generator electrical efficiency:
+
+\begin{equation}
+  E_{\mathrm{CH_4}} =
+  CH_{4,\mathrm{T}}\rho_{\mathrm{CH_4}}
+  H_{\mathrm{CH_4}}\eta_{\mathrm{el}} .
+  \label{eq:energy_methane}
+\end{equation}
+
+\subsection{Net energy balance}
+
+Net energy was defined as electrical energy recovered from methane
+minus the total energy consumption:
+
+\begin{equation}
+  E_{\mathrm{NET}} =
+  E_{\mathrm{CH_4}}-E_{\mathrm{CONS}}.
+  \label{eq:net_energy}
+\end{equation}
+
+Combining Equations~\ref{eq:total_consumption} and
+\ref{eq:net_energy} gives
+
+\begin{equation}
+  \boxed{
+  E_{\mathrm{NET}} =
+  E_{\mathrm{CH_4}}-
+  \left(E_{\mathrm{PHY}}+E_{\mathrm{COD}}+E_{\mathrm{N}}\right)
+  } .
+  \label{eq:net_energy_expanded}
+\end{equation}
+
+The net energy per unit volume of treated wastewater was calculated as
+
+\begin{equation}
+  e_{\mathrm{NET}} =
+  \frac{E_{\mathrm{NET}}}{Q_{\mathrm{INF}}},
+  \label{eq:net_energy_specific}
+\end{equation}
+
+with units of kWh\,m$^{-3}$.
+
+\subsection{Model assumptions}
+
+The assumptions and parameters used in the full-scale energy scenario
+are summarized in Table~\ref{tab:assumptions}.
+
+\begin{table}[htbp]
+\centering
+\caption{Principal assumptions and conversion parameters used in the
+energy balance, based on \citet{Carrera2022}.}
+\label{tab:assumptions}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}X
+                              >{\raggedright\arraybackslash}l}
+\toprule
+Parameter & Assumed value \\
+\midrule
+Full-scale flow rate, $Q_{\mathrm{INF}}$ &
+\ensuremath{20{,}000~\mathrm{m^3\,d^{-1}}}\\
+Effective population equivalent, $\mathrm{PE}_{\mathrm{eff}}$ &
+100,000 inhabitants \\
+Physical energy demand &
+$20~\mathrm{Wh\,person^{-1}\,d^{-1}}$ \\
+Specific oxygen-transfer energy, $e_{\mathrm{O_2}}$ &
+$1.0~\mathrm{kWh\,kg^{-1}\,O_2}$ \\
+Primary-sludge BMP, $BMP_{\mathrm{PS}}$ &
+$0.37~\mathrm{m^3\,CH_4\,kg^{-1}\,VS}$ \\
+Methane density, $\rho_{\mathrm{CH_4}}$ &
+$0.657~\mathrm{kg\,m^{-3}}$ \\
+Methane energy content, $H_{\mathrm{CH_4}}$ &
+$15.425~\mathrm{kWh\,kg^{-1}}$ \\
+Electrical conversion efficiency, $\eta_{\mathrm{el}}$ &
+0.35 \\
+COD-to-VSS oxygen equivalent &
+$1.42~\mathrm{kg\,O_2\,kg^{-1}\,VS}$ \\
+Denitrification oxygen-equivalent coefficient &
+$2.86~\mathrm{kg\,O_2\,kg^{-1}\,N}$ \\
+Complete nitrification coefficient &
+$4.3~\mathrm{kg\,O_2\,kg^{-1}\,N}$ \\
+Partial oxidation to nitrite coefficient &
+$1.6~\mathrm{kg\,O_2\,kg^{-1}\,N}$ \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The full-scale comparison assumed equal influent flow and influent COD
+and nitrogen characteristics between configurations, equal physical
+process energy demand, and methane production based on sludge BMP
+values. The HRAS-autBNR energy scenario assumes the feasibility of
+mainstream partial nitritation--anammox; it is therefore an energy
+scenario and not a demonstration of full-scale autotrophic BNR
+performance.
+
+\subsection{Energy balance results}
+
+The calculated daily energy consumption and recovery for the
+configurations are summarized in Table~\ref{tab:energy_results}.
+Values are reported for the full-scale normalization of
+\ensuremath{20{,}000~\mathrm{m^3\,d^{-1}}}.
+
+\begin{table}[htbp]
+\centering
+\caption{Energy balance comparison of the CAS-hetBNR and HRAS-autBNR
+configurations. Energy values are in kWh\,d$^{-1}$ except specific
+net energy (kWh\,m$^{-3}$).}
+\label{tab:energy_results}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lrrrr}
+\toprule
+Energy component &
+CAS-hetBNR &
+HRAS-autBNR (2.1 d) &
+HRAS-autBNR (1.0 d) &
+HRAS-autBNR (0.6 d) \\
+\midrule
+Physical energy consumption & 2000 & 2000 & 2000 & 2000 \\
+COD oxidation & 470 & 1834 & 1543 & 999 \\
+Nitrogen removal & 5160 & 960 & 960 & 960 \\
+\midrule
+Total energy consumption & 7630 & 4794 & 4503 & 3959 \\
+Methane energy recovered & 4801 & 6185 & 6229 & 6521 \\
+\midrule
+Net energy balance & -2829 & 1391 & 1726 & 2562 \\
+Net energy per treated wastewater & -0.141 & 0.070 & 0.086 & 0.128 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+The conventional CAS-hetBNR configuration showed a negative net energy
+balance of approximately \ensuremath{-0.141~\mathrm{kWh\,m^{-3}}}.
+In contrast, the modeled HRAS-autBNR configurations achieved positive
+net energy values of approximately 0.070--0.128
+kWh\,m$^{-3}$. The highest estimated net energy recovery occurred at
+an HRAS SRT of 0.6 d. However, the shortest SRT also resulted in
+weaker secondary solids separation and greater solids-associated COD
+losses in the effluent. Accordingly, the highest modeled energy yield
+should be interpreted alongside effluent quality and solids-capture
+performance.
+
+\bibliographystyle{plainnat}
+\bibliography{Carrera2022}
+
+\end{document}

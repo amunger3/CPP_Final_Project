@@ -1,0 +1,108 @@
+\documentclass[aspectratio=169,10pt]{beamer}
+\usetheme{Madrid}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}[frame number]
+\usepackage{amsmath,amssymb,booktabs,array,tikz}
+\usepackage{ragged2e}
+\usetikzlibrary{positioning}
+\definecolor{deepblue}{RGB}{23,54,93}
+\definecolor{teal}{RGB}{18,120,128}
+\definecolor{lightteal}{RGB}{225,244,243}
+\definecolor{orange}{RGB}{220,130,45}
+\setbeamercolor{structure}{fg=deepblue}
+\setbeamercolor{frametitle}{fg=deepblue}
+\setbeamercolor{title}{fg=deepblue}
+\setbeamercolor{block title}{bg=deepblue,fg=white}
+\setbeamercolor{block body}{bg=blue!4,fg=black}
+\setbeamersize{text margin left=7mm,text margin right=7mm}
+\newcommand{\COD}{\mathrm{COD}}
+\newcommand{\VSS}{\mathrm{VSS}}
+\title[COD and energy balances]{COD Mass Balance and Net Energy Balance}
+\subtitle{HRAS pilot results and full-scale energy scenarios}
+\author{Based on Carrera et al. (2022)}
+\institute{Journal of Cleaner Production 354 (2022), 131734}
+\date{}
+\begin{document}
+\begin{frame}[plain]
+\titlepage
+\vspace{-5mm}\centering\small\textit{From organic matter fate to wastewater-treatment energy performance}
+\end{frame}
+\begin{frame}{Why these balances matter}
+\begin{columns}[T,onlytextwidth]
+\column{0.48\textwidth}\begin{block}{COD mass balance}
+Track influent COD into four pathways:\begin{itemize}\item new biomass\item biologically oxidized\item adsorbed / captured in sludge\item discharged in effluent\end{itemize}\end{block}
+\column{0.48\textwidth}\begin{block}{Energy balance}
+Compare methane-derived electricity with energy required for:\begin{itemize}\item physical plant operations\item COD oxidation / aeration\item nitrogen conversion and removal\end{itemize}\end{block}
+\end{columns}\vspace{2mm}\centering\textbf{Central question:} Can high-rate COD capture reduce aeration and increase energy recovery?
+\end{frame}
+\begin{frame}{Process comparison: where COD and energy flow}
+\centering
+\begin{tikzpicture}[>=stealth,every node/.style={font=\small},box/.style={draw,rounded corners,align=center,minimum width=2.5cm,minimum height=0.9cm,fill=blue!5},gbox/.style={box,fill=lightteal,draw=teal}]
+\node[box] (infl) {Wastewater influent};\node[box,right=9mm of infl] (bio) {CAS / HRAS\\biological treatment};\node[box,right=9mm of bio] (eff) {Treated effluent};\draw[->,thick] (infl)--(bio);\draw[->,thick] (bio)--(eff);
+\node[gbox,below=12mm of bio] (sludge) {Primary + secondary sludge};\draw[->,thick] (bio)--(sludge);\node[box,right=9mm of sludge] (dig) {Anaerobic digestion};\node[gbox,right=9mm of dig] (power) {CH$_4$ to\\electricity};\draw[->,thick] (sludge)--(dig);\draw[->,thick] (dig)--(power);
+\node[box,above=12mm of dig] (aut) {HRAS + partial nitritation\\+ anammox (scenario)};
+\draw[->,dashed,thick,teal] (aut)--(dig);
+\end{tikzpicture}
+\vspace{2mm}\begin{itemize}\item CAS-hetBNR: conventional heterotrophic biological nitrogen removal.\item HRAS-autBNR: HRAS COD capture followed by partial nitritation + anammox (modeled scenario).\end{itemize}
+\end{frame}
+\begin{frame}{COD mass balance: accounting framework}
+\small
+\begin{equation*}\boxed{\dot m_{\COD,INF}=\dot m_{\COD,X}+\dot m_{\COD,OX}+\dot m_{\COD,ADS}+\dot m_{\COD,EFF}}\end{equation*}
+\begin{columns}[T,onlytextwidth]
+\column{0.49\textwidth}\begin{block}{COD entering / leaving in water}\begin{align*}\dot m_{\COD,INF}&=Q_{INF}\,tCOD_{INF}\\\dot m_{\COD,EFF}&=Q_{EFF}\,tCOD_{EFF}\end{align*}\end{block}
+\column{0.49\textwidth}\begin{block}{Biomass COD estimate} Assume biomass formula $\mathrm{C_5H_7NO_2}$:\begin{equation*}\dot m_{\COD,X}=Q_{INF}[N\! - NH_4^+]_{cons}\frac{1}{0.12}(1.42)\end{equation*}\end{block}
+\end{columns}
+\footnotesize Biomass estimated from ammonium consumed for heterotrophic growth; ammonium oxidized to nitrate is excluded from this term.
+\end{frame}
+\begin{frame}{COD balance: yield, oxidation, and capture}
+\small
+\begin{block}{Observed sludge yield (includes solids lost in effluent)}\begin{equation*}Y_{obs}=\frac{Q_{PURGE}[VSS]_{PURGE}+Q_{EFF}[VSS]_{EFF}}{Q_{INF}(tCOD_{INF}-tCOD_{EFF})}\end{equation*}\end{block}
+\begin{columns}[T,onlytextwidth]
+\column{0.49\textwidth}\begin{block}{Oxidized COD}\begin{equation*}\dot m_{\COD,OX}=Q_{INF}(tCOD_{INF}-tCOD_{EFF})(1-Y_{obs})\end{equation*}\end{block}
+\column{0.49\textwidth}\begin{block}{Adsorbed COD (residual)}\begin{equation*}\begin{split}\dot m_{\COD,ADS}={}&Q_{INF}(tCOD_{INF}-tCOD_{EFF})\\&-\dot m_{\COD,OX}-\dot m_{\COD,X}\end{split}\end{equation*}\end{block}
+\end{columns}\footnotesize COD$_{ADS}$ is inferred by difference; it depends on the accuracy of the other balance terms.
+\end{frame}
+\begin{frame}{Pilot COD balance: what changed with HRAS?}
+\begin{columns}[T,onlytextwidth]
+\column{0.48\textwidth}\begin{block}{Full-scale CAS}\centering\Large 38\%\par\small COD recovered as COD$_{ADS}$ + COD$_X$\vspace{2mm}\par\begin{tikzpicture}\draw[fill=teal!65] (0,0) rectangle (1.4,0.38);\draw[fill=orange!75] (1.4,0) rectangle (3.7,0.38);\draw[fill=gray!45] (3.7,0) rectangle (4.5,0.38);\end{tikzpicture}\par\small Recovered 38\%; lost 62\%\end{block}
+\column{0.48\textwidth}\begin{block}{HRAS pilot (average)}\centering\Large 53\%\par\small COD recovered as COD$_{ADS}$ + COD$_X$\vspace{2mm}\par\begin{tikzpicture}\draw[fill=teal!65] (0,0) rectangle (2.0,0.38);\draw[fill=orange!75] (2.0,0) rectangle (3.1,0.38);\draw[fill=gray!45] (3.1,0) rectangle (4.5,0.38);\end{tikzpicture}\par\small Recovered 53\%; lost 47\%\end{block}
+\end{columns}
+\begin{itemize}\item HRAS pilot recovered about 40\% more COD (relative) than CAS.\item Recovered COD distribution: CAS--37\% adsorbed / 63\% biomass; HRAS--53\% adsorbed / 47\% biomass.\item HRAS increased capture and reduced COD oxidation; effluent solids loss remained important at short SRT.\end{itemize}
+\end{frame}
+\begin{frame}{Energy balance: full-scale configurations}
+\small\begin{columns}[T,onlytextwidth]
+\column{0.49\textwidth}\begin{block}{CAS-hetBNR}\begin{enumerate}\item Pretreatment + primary settling\item CAS heterotrophic BNR (anoxic/aerobic)\item Primary + secondary sludge digestion\item Biogas conversion to electricity\end{enumerate}\end{block}
+\column{0.49\textwidth}\begin{block}{HRAS-autBNR (modeled)}\begin{enumerate}\item HRAS for organic matter capture\item Partial nitritation + anammox for N removal\item Sludge digestion\item Biogas conversion to electricity\end{enumerate}\end{block}
+\end{columns}\vspace{2mm}\centering\textbf{Important:} HRAS-autBNR is a full-scale scenario calculation, not pilot demonstration of the complete autotrophic BNR train.
+\end{frame}
+\begin{frame}{Energy model: boundary and assumptions}
+\small\begin{table}\centering\begin{tabular}{>{\RaggedRight}p{5.8cm}r}\toprule Parameter & Assumption\\\midrule Full-scale flow & 20,000 m$^3$ d$^{-1}$\\ Population equivalent & 100,000\\ Physical energy & 20 Wh PE$^{-1}$ d$^{-1}$\\ Primary sludge BMP & 0.37 m$^3$ CH$_4$ kg$^{-1}$ VS\\ Methane density & 0.657 kg m$^{-3}$\\ Methane energy content & 15.425 kWh kg$^{-1}$\\ Electrical conversion efficiency & 35\%\\ Aeration energy factor & 1.0 kWh kg$^{-1}$ O$_2$\\\bottomrule\end{tabular}\end{table}
+Physical energy: $100{,}000\times20/1000=2{,}000$ kWh d$^{-1}$.
+\end{frame}
+\begin{frame}{Energy consumption: physical, COD, and nitrogen}
+\small\begin{equation*}E_{CONS}=E_{PHY}+E_{COD}+E_N\end{equation*}
+\begin{columns}[T,onlytextwidth]
+\column{0.49\textwidth}\begin{block}{COD-related oxygen demand}\begin{align*}OC_{COD}&=Q_{INF}(tCOD_{INF}-tCOD_{EFF})\\&\quad-1.42\,VSS_S\\[1mm]E_{COD}&=OC_{COD}\,e_{O_2}\end{align*}HRAS: no denitrification oxygen credit in this scenario.\end{block}
+\column{0.49\textwidth}\begin{block}{Nitrogen-related oxygen} CAS: nitrate oxidation demand, less denitrification oxygen credit:\begin{equation*}SOC_{COD}=Q_{INF}([TKN]_{INF}-[NO_3^-]_{EFF})2.86\end{equation*}HRAS-autBNR, partial nitrite oxidation approximation:\begin{equation*}OC_{NO_2}=Q_{INF}(TKN_{INF}/2)1.6\end{equation*}\end{block}
+\end{columns}\footnotesize $e_{O_2}=1.0$ kWh kg$^{-1}$ O$_2$; oxygen-demand expressions are configuration-specific.
+\end{frame}
+\begin{frame}{Methane recovery and net energy}
+\small\begin{block}{Methane generated from sludge}\begin{align*}CH_{4,PS}&=VS_{PS}\,BMP_{PS}\\CH_{4,SS}&=VSS_S\,BMP_{SS}\\CH_{4,T}&=CH_{4,PS}+CH_{4,SS}\end{align*}\end{block}
+\begin{block}{Electrical energy and net balance}\begin{align*}E_{CH_4}&=CH_{4,T}\,\rho_{CH_4}\,H_{CH_4}\,\eta_{el}\\E_{NET}&=E_{CH_4}-(E_{PHY}+E_{COD}+E_N)\\e_{NET}&=E_{NET}/Q_{INF}\end{align*}\end{block}\centering\small Net energy is positive when modeled electricity generation exceeds modeled consumption.
+\end{frame}
+\begin{frame}{Full-scale energy results}
+\scriptsize\begin{table}\centering\begin{tabular}{lrrrr}\toprule Component (kWh d$^{-1}$) & CAS & HRAS 2.1 d & HRAS 1.0 d & HRAS 0.6 d\\\midrule Physical energy & 2,000 & 2,000 & 2,000 & 2,000\\ COD oxidation & 470 & 1,834 & 1,543 & 999\\ N removal & 5,160 & 960 & 960 & 960\\\midrule Total consumption & 7,630 & 4,794 & 4,503 & 3,959\\ Methane recovery & 4,801 & 6,185 & 6,229 & 6,521\\\midrule \textbf{Net energy} & \textbf{-2,829} & \textbf{1,391} & \textbf{1,726} & \textbf{2,562}\\\bottomrule\end{tabular}\end{table}
+\begin{columns}[T,onlytextwidth]\column{0.48\textwidth}\begin{block}{Specific net energy}\small CAS: $-0.141$ kWh m$^{-3}$\\HRAS (2.1 d): $+0.070$ kWh m$^{-3}$\\HRAS (1.0 d): $+0.086$ kWh m$^{-3}$\\HRAS (0.6 d): $+0.128$ kWh m$^{-3}$\end{block}\column{0.48\textwidth}\begin{block}{Scenario result}\small HRAS-autBNR modeled net-positive across all three SRT cases; shortest SRT gives the largest net energy in this comparison.\end{block}\end{columns}
+\end{frame}
+\begin{frame}{What drives the modeled energy advantage?}
+\begin{itemize}\item \textbf{Lower COD oxidation:} more organic matter is directed to sludge capture and methane instead of aerobic oxidation.\item \textbf{Lower nitrogen oxygen demand:} modeled partial nitritation--anammox requires less oxygen than conventional nitrification--denitrification.\item \textbf{More methane energy:} higher COD recovery in sludge increases modeled methane recovery.\item \textbf{Physical energy unchanged:} same flow and physical demand assumed across configurations.\end{itemize}
+\begin{alertblock}{Boundary reminder}The advantage is calculated for the specified scenario and assumptions; it is not a universal guarantee for every HRAS plant.\end{alertblock}
+\end{frame}
+\begin{frame}{Operational trade-off: SRT and effluent solids}
+\small\begin{columns}[T,onlytextwidth]\column{0.48\textwidth}\begin{block}{At short SRT (0.6 d)}\begin{itemize}\item Highest modeled net energy\item Secondary settler efficiency declined to about 93\%\item Greater effluent solids loss\end{itemize}\end{block}\column{0.48\textwidth}\begin{block}{At longer SRT (1.0--2.1 d)}\begin{itemize}\item Settler efficiency about 98--99\%\item Better solids retention and effluent quality\item Warmer conditions may allow nitrification\end{itemize}\end{block}\end{columns}
+\begin{alertblock}{Design implication}Select SRT as a compromise among COD capture, settleability, effluent quality, temperature, and avoiding nitrification before autotrophic BNR.\end{alertblock}
+\end{frame}
+\begin{frame}{Key takeaways}
+\begin{enumerate}\item COD accounting shows oxidation versus sludge capture as key pathways controlling energy.\item Pilot HRAS recovered about 53\% of COD compared with 38\% for CAS (average).\item The full-scale HRAS-autBNR scenario lowered modeled energy consumption and increased methane-derived electricity.\item Modeled net energy: HRAS +0.070 to +0.128 kWh m$^{-3}$; CAS -0.141 kWh m$^{-3}$.\item The 0.6-d SRT energy case carries a settling and effluent-quality trade-off.\end{enumerate}\end{frame}
+\begin{frame}{Reference}\small Carrera, J., Carb\'o, O., Do\~nate, S., Su\'arez-Ojeda, M. E., and P\'erez, J. (2022).\\\textit{Increasing the energy production in an urban wastewater treatment plant using a high-rate activated sludge: Pilot plant demonstration and energy balance}.\\Journal of Cleaner Production, 354, 131734.\\DOI: 10.1016/j.jclepro.2022.131734\vfill\centering\textcolor{deepblue}{\Large Questions / discussion}\end{frame}
+\end{document}
